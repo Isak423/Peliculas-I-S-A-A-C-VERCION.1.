@@ -1,0 +1,396 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.search {
+    padding: 50px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search i {
+    font-size: 25px;
+    color: #111111;
+}
+
+.search-txt {
+    display: flex;
+    align-items: center;
+}
+
+.search-txt i {
+    font-size: 40px;
+    color: #f8010A;
+}
+
+.search-txt h2 {
+    color: #111111;
+    font-size: 30px;
+    margin-left: 10px;
+}
+
+.movies {
+    padding: 50px 0 150px 0;
+}
+
+.movies h2 {
+    font-size: 25px;
+    font-weight: 400px;
+    margin-bottom: 20px;
+}
+
+.swiper {
+    width: 100%;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 250px;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+}
+
+.icons {
+    padding: 0 350px 50px 350px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.icons i {
+    font-size: 25px;
+    color: #111111;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icons i:hover {
+    color: #f8010A;
+    background-color: #fefefe;
+    box-shadow:  0 0 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+html, body {
+    width: 100%;  /* Asegúrate de que el HTML y el body usen el ancho del viewport */
+    max-width: 100%;
+    overflow-x: hidden;  /* Elimina el desplazamiento horizontal */
+}
+
+   
+
+@media(max-width:991px) {
+
+    body {
+        min-height: 0vh;
+        overflow: hidden;
+    }
+
+    .search{
+        padding: 30px 30px 0 30px;
+    }
+
+    .movies{
+        padding: 30px;
+    }
+
+    .icons{
+        padding: 30px;
+    }
+ 
+    
+
+}
+
+@media(max-width:700px){
+     body {
+        min-height: 0vh;
+        overflow: hidden;
+    }
+
+    .search{
+        padding: 30px 30px 0 30px;
+    }
+
+    .movies{
+        padding: 15px;
+    }
+
+    .icons{
+        padding: 1px;
+    }
+}
+
+.video.mp4 {
+
+       width: 90%;
+    height: auto;
+    max-height: 90%;
+    border: 2px solid white;
+    box-shadow: 0 0 20px #000;
+}
+@media(max-width:991px){
+    /* Elimina márgenes y padding del body y html */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* Evita cualquier desplazamiento */
+    }
+
+    /* Contenedor principal fijo en la ventana */
+    .pagina-fija {
+      position: fixed; /* Permite que el contenedor permanezca en su lugar */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #f0f0f0; /* Color de fondo de ejemplo */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+}
+
+
+    
+    #overlay {
+      position:fixed; inset:0;
+      background:#000;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+    #overlay video {
+      width:100vw; height:100vh;
+      object-fit:contain;
+      background:#000;
+    }
+    #cerrar {
+      position:absolute; top:15px; right:15px;
+      background:rgba(255,255,255,0.85);
+      color:#000; border:none;
+      padding:6px 10px; font-size:14px;
+      border-radius:4px; cursor:pointer;
+      z-index:10000;
+    }
+
+    
+    #cerrar:hover {
+      background:#00f7ff;
+      color:#000;
+    }
+    /* Botón modo noche */
+    #modoNocheBtn {
+      display:block;
+      margin:20px auto;
+      padding:10px 20px;
+      background:#222;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    #modoNocheBtn:hover {
+      background:#00f7ff;
+      color:#000;
+    }
+    /* Estilos modo noche */
+    .noche {
+      background:#0a0a0a;
+      color:#fff;
+    }
+
+   
+    .noche img {
+      border:6px solid transparent;
+      border-radius:12px;
+      animation: bordeAnimado 5s linear infinite;
+      background-image: linear-gradient(90deg, #00f7ff, #ff00ff, #00ff00, #ff9900);
+      background-size: 400% 400%;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+    }
+
+    /* Animación del borde */
+    @keyframes bordeAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+
+ 
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Estilos del modal */
+    .modal {
+      display: none; /* Oculto al inicio */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7); /* fondo oscuro */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-contenido {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 300px;   /* más pequeño */
+      width: 90%;
+      max-height: 400px;  /* altura limitada */
+      overflow-y: auto;   /* barra de desplazamiento vertical */
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .modal-contenido ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .modal-contenido li {
+      margin: 5px 0;
+    }
+
+    .modal-contenido a {
+      text-decoration: none;
+      color: #0066cc;
+      font-weight: bold;
+      padding: 5px 10px;
+      display: inline-block;
+      border-radius: 5px;
+    }
+
+    .modal-contenido a:hover {
+      color: #ff6600;
+    }
+
+    /* Color especial para capítulo seleccionado */
+    .seleccionado {
+      background: #ffcc00;
+      color: #000 !important;
+    }
+
+    .cerrar {
+      background: #ff3333;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .cerrar:hover {
+      background: #cc0000;
+    }
+
+
+  
+
+
+
+
+
+
+
+    
+  
+
+ 
+
+
+
+
+   
+
+ 
+
+ 
+
+  
+  
+
+
+
+
+  
+
+  
+    
+   
+ 
+
+
+
+
+
+
+
+
+ 
+
+  
+
